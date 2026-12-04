@@ -3,3 +3,5 @@ service_warehouse.patches.v2_10.remove_default_layouts
 
 [post_model_sync]
 # Patches added in this section will be executed after doctypes are migrated
+service_warehouse.patches.rename_simulator_version
+service_warehouse.patches.remove_emqx_metadata
