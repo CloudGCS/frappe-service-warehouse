@@ -195,6 +195,7 @@ override_whitelisted_methods = {
     "register_pilot": "service_warehouse.pilot_marketplace.controller.pilot_controller.register_pilot",
     "upsert_pilot_flight": "service_warehouse.pilot_marketplace.controller.pilot_controller.upsert_pilot_flight",
     "create_ps_plugin": "service_warehouse.service_marketplace.controller.service_extension_controller.create_ps_plugin",
+    "create_mc_plugin": "service_warehouse.service_marketplace.controller.service_extension_controller.create_mc_plugin",
 }
 #
 # each overriding function accepts a `data` argument;
