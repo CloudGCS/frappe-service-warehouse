@@ -8,7 +8,7 @@ env:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout repository
@@ -27,7 +27,7 @@ jobs:
           echo "writable_version=${version//./-}" >> $GITHUB_OUTPUT
 
       - name: Zip files
-        run: zip -r $app_name-${{ steps.get_writable_version.outputs.writable_version }}.zip ./* -x "change-logs/*"
+        run: zip -r "$app_name-${{ steps.get_writable_version.outputs.writable_version }}.zip" README.md license.txt pyproject.toml "$app_name"
 
       - name: Create Release
         id: create_release
@@ -49,16 +49,3 @@ jobs:
           asset_path: "./${{ env.app_name }}-${{ steps.get_writable_version.outputs.writable_version }}.zip"
           asset_name: "${{ env.app_name }}-${{ steps.get_writable_version.outputs.writable_version }}.zip"
           asset_content_type: application/zip
-
-      - name: Create Change Log Env Path
-        id: create-change_log_file_full_path
-        run: |
-          echo "change_log_file_full_path=change-logs/${{ steps.get_app_version.outputs.version }}/change-log.txt" >> $GITHUB_OUTPUT
-
-      - name: Notify Slack
-        uses: CloudGCS/cloudgcs-github-actions/slack-notification@1.0-slack-notification
-        with:
-          change-log-file-full-path: "${{ steps.create-change_log_file_full_path.outputs.change_log_file_full_path }}"
-          version: "${{ steps.get_app_version.outputs.version }}"
-          slack-channel-id: ${{ secrets.SLACK_CHANNEL_ID }}
-          slack-bot-token: ${{ secrets.SLACK_BOT_TOKEN }}
